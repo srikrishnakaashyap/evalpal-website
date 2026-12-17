@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvalPal | An AI agent that tunes your system by reading why it fails</title>
+<meta name="description" content="EvalPal runs your tests, reads the failures, changes only the settings you allow, and shows you a before-and-after report you can approve. Request early access.">
+<meta name="theme-color" content="#F1F4F5">
+<link rel="canonical" href="https://srikrishnakaashyap.github.io/evalpal-website/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EvalPal">
+<meta property="og:title" content="EvalPal | An AI agent that tunes your system by reading why it fails">
+<meta property="og:description" content="EvalPal runs your tests, reads the failures, changes only the settings you allow, and shows you a before-and-after report you can approve.">
+<meta property="og:url" content="https://srikrishnakaashyap.github.io/evalpal-website/">
+<meta property="og:image" content="https://srikrishnakaashyap.github.io/evalpal-website/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EvalPal | An AI agent that tunes your system by reading why it fails">
+<meta name="twitter:description" content="EvalPal runs your tests, reads the failures, changes only the settings you allow, and shows you a before-and-after report you can approve.">
+<meta name="twitter:image" content="https://srikrishnakaashyap.github.io/evalpal-website/assets/og.png">
+
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/red-hat-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#waitlist">Skip to early access</a>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="EvalPal, home">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 6.5 18 17.5H6Z" fill="none" stroke="#E0245E" stroke-width="1.75" stroke-linejoin="miter"/></svg>
+      <span>EvalPal</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#loop">How it works</a></li>
+      <li><a href="#why">Why it&rsquo;s different</a></li>
+      <li><a href="#guardrails">Safeguards</a></li>
+      <li><a href="#output">Example report</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-ghost" href="#waitlist">Get early access</a>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>An AI agent that tunes your system by reading why it fails.</h1>
+      <p class="deck">You give EvalPal a system (an LLM app, a RAG pipeline, a database), some test cases, and a list of settings it may change. It runs the tests, reads what went wrong, and tries better settings. You get a before-and-after report and decide whether to use it.</p>
+
+      <form class="titleblock" id="hero-form" action="https://formspree.io/f/maejbkjq" method="POST" data-waitlist novalidate>
+        <input type="hidden" name="source" value="hero">
+        <input type="hidden" name="_subject" value="EvalPal early access request">
+        <div class="tb-cell tb-head"><span class="tb-k">Early access</span><span class="tb-v">Request an invite</span></div>
+        <div class="tb-cell tb-field">
+          <label for="hero-email" class="tb-k">Work email</label>
+          <input id="hero-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="hero-msg">
+        </div>
+        <p class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <div class="tb-cell tb-act">
+          <button class="btn btn-primary" type="submit"><span class="btn-label">Request early access</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+        <p class="form-msg" id="hero-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="hero-right">
+      <figure class="drawing" aria-labelledby="drawing-cap">
+        <svg id="plan" viewBox="0 88 680 332" role="img" aria-label="Diagram of an example question-answering pipeline: query, retriever, reranker, generator, answer. Each adjustable setting is drawn with its allowed range. Three red clouds mark settings the agent changed: chunk size, top-k and the system prompt. The visible test cases feed the pipeline; the held-back cases are hatched and kept out of reach.">
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1B2328" stroke-width="1"/></pattern>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 10 5 0 9z" fill="#1B2328"/></marker>
+          </defs>
+
+          <g class="ln" fill="none" stroke="#1B2328" stroke-width="1.4">
+            <rect x="12" y="190" width="72" height="64"/>
+            <rect x="124" y="190" width="120" height="64"/>
+            <rect x="284" y="190" width="120" height="64"/>
+            <rect x="444" y="190" width="120" height="64"/>
+            <rect x="604" y="190" width="64" height="64"/>
+          </g>
+          <g class="ln" stroke="#1B2328" stroke-width="1.4" marker-end="url(#arrow)">
+            <line x1="84" y1="222" x2="122" y2="222"/>
+            <line x1="244" y1="222" x2="282" y2="222"/>
+            <line x1="404" y1="222" x2="442" y2="222"/>
+            <line x1="564" y1="222" x2="602" y2="222"/>
+          </g>
+          <g class="lbl" font-size="13" font-weight="600" letter-spacing=".06em" text-anchor="middle" fill="#1B2328">
+            <text x="48" y="226">QUERY</text>
+            <text x="184" y="226">RETRIEVER</text>
+            <text x="344" y="226">RERANKER</text>
+            <text x="504" y="226">GENERATOR</text>
+            <text x="636" y="226">ANSWER</text>
+          </g>
+
+          <g class="dim" fill="none" stroke="#5F6B72" stroke-width="1">
+            <line x1="124" y1="186" x2="124" y2="124"/><line x1="244" y1="186" x2="244" y2="124"/>
+            <line x1="124" y1="132" x2="244" y2="132" stroke="#1B2328"/>
+            <line x1="120" y1="136" x2="128" y2="128" stroke="#1B2328"/><line x1="240" y1="136" x2="248" y2="128" stroke="#1B2328"/>
+            <line x1="284" y1="186" x2="284" y2="124"/><line x1="404" y1="186" x2="404" y2="124"/>
+            <line x1="284" y1="132" x2="404" y2="132" stroke="#1B2328"/>
+            <line x1="280" y1="136" x2="288" y2="128" stroke="#1B2328"/><line x1="400" y1="136" x2="408" y2="128" stroke="#1B2328"/>
+            <line x1="444" y1="186" x2="444" y2="124"/><line x1="564" y1="186" x2="564" y2="124"/>
+            <line x1="444" y1="132" x2="564" y2="132" stroke="#1B2328"/>
+            <line x1="440" y1="136" x2="448" y2="128" stroke="#1B2328"/><line x1="560" y1="136" x2="568" y2="128" stroke="#1B2328"/>
+          </g>
+          <g class="mono" font-size="12" fill="#1B2328">
+            <text x="124" y="97" font-weight="600">chunk_size</text><text x="124" y="110" fill="#4A565D">128 – 2048</text>
+            <text x="284" y="97" font-weight="600">top_k</text><text x="284" y="110" fill="#4A565D">1 – 20</text>
+            <text x="444" y="97" font-weight="600">temperature</text><text x="444" y="110" fill="#4A565D">0 – 1</text>
+          </g>
+          <path id="mk1" class="marker" d="M0 0 -5 -9 5 -9Z" fill="#1B2328" transform="translate(148 132)"/>
+          <path id="mk2" class="marker" d="M0 0 -5 -9 5 -9Z" fill="#1B2328" transform="translate(328 132)"/>
+          <path id="mk3" class="marker" d="M0 0 -5 -9 5 -9Z" fill="#1B2328" transform="translate(528 132)"/>
+
+          <g class="mono" font-size="12" fill="#1B2328">
+            <text x="444" y="276" font-weight="500">model</text>
+            <text x="444" y="318" font-weight="500">system_prompt</text>
+          </g>
+          <g fill="none" stroke="#1B2328" stroke-width="1.2">
+            <rect x="500" y="262" width="20" height="20"/><rect x="524" y="262" width="20" height="20" fill="#1B2328"/><rect x="548" y="262" width="20" height="20"/>
+          </g>
+          <g class="mono" font-size="12" fill="#4A565D" text-anchor="middle"><text x="510" y="277">S</text><text x="534" y="277" fill="#F1F4F5">M</text><text x="558" y="277">L</text></g>
+          <g id="prompt-bars" stroke="#5F6B72" stroke-width="3">
+            <line x1="444" y1="328" x2="560" y2="328"/><line x1="444" y1="337" x2="540" y2="337"/><line x1="444" y1="346" x2="552" y2="346"/>
+          </g>
+          <g id="prompt-bars-new" stroke="#1B2328" stroke-width="3" opacity="0">
+            <line x1="444" y1="328" x2="560" y2="328"/><line x1="444" y1="337" x2="540" y2="337"/><line x1="444" y1="346" x2="552" y2="346"/><line x1="444" y1="355" x2="522" y2="355"/>
+          </g>
+
+          <g class="ln" fill="none" stroke="#1B2328" stroke-width="1.4">
+            <rect x="12" y="372" width="440" height="34"/>
+            <rect x="460" y="372" width="108" height="34" stroke-dasharray="5 3"/>
+          </g>
+          <rect x="460" y="372" width="108" height="34" fill="url(#hatch)" opacity=".28"/>
+          <line x1="48" y1="372" x2="48" y2="256" stroke="#1B2328" stroke-width="1.4" marker-end="url(#arrow)"/>
+          <g class="mono" font-size="12" fill="#1B2328">
+            <text x="22" y="394">VISIBLE CASES · the agent learns from these</text>
+            <text x="470" y="394" font-weight="500"><tspan style="paint-order:stroke" stroke="#F1F4F5" stroke-width="4">HELD BACK</tspan></text>
+          </g>
+
+          <g id="clouds" fill="none" stroke="#E0245E" stroke-width="1.6" stroke-linejoin="round"></g>
+          <g id="deltas" font-size="9" font-weight="600" fill="#E0245E" text-anchor="middle"></g>
+        </svg>
+        <figcaption id="drawing-cap" class="cap">Example: tuning a question-answering pipeline. Each setting shows the range it may move in. Red marks are changes the agent made.</figcaption>
+      </figure>
+
+      <div class="revisions">
+        <div class="rev-head">
+          <span class="cap" id="rev-cap">Example run, illustrative numbers</span>
+          <button class="replay" type="button" id="replay">Replay</button>
+        </div>
+        <table class="rev" aria-labelledby="rev-cap">
+          <thead><tr><th scope="col" class="c-d"><span class="sr">Change number</span><span aria-hidden="true">#</span></th><th scope="col">What went wrong</th><th scope="col">Setting changed</th><th scope="col" class="c-n">Accuracy</th></tr></thead>
+          <tbody>
+            <tr data-rev="1"><th scope="row" class="c-d">1</th><td>Document chunks were cut off mid-sentence</td><td class="mono">chunk_size <span class="chg" data-from="512" data-to="800">800</span></td><td class="mono c-n"><span class="chg" data-from="71.2" data-to="76.4">76.4</span></td></tr>
+            <tr data-rev="2"><th scope="row" class="c-d">2</th><td>Too many irrelevant results in the prompt</td><td class="mono">top_k <span class="chg" data-from="8" data-to="5">5</span></td><td class="mono c-n"><span class="chg" data-from="76.4" data-to="80.9">80.9</span></td></tr>
+            <tr data-rev="3"><th scope="row" class="c-d">3</th><td>Vague answers to policy questions</td><td class="mono">system_prompt <span class="chg" data-from="v1" data-to="v2">v2</span></td><td class="mono c-n"><span class="chg" data-from="80.9" data-to="84.1">84.1</span></td></tr>
+            <tr data-rev="4" class="final"><th scope="row" class="c-d"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr">Final check</span></th><td>Final check on held-back cases</td><td class="mono">never seen by the agent</td><td class="mono c-n"><span class="chg" data-from="70.4" data-to="81.0">81.0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <dl class="strip">
+    <div><dt>You provide</dt><dd>A system (an app, a database, a pipeline), test cases, and the settings EvalPal is allowed to change.</dd></div>
+    <div><dt>EvalPal does</dt><dd>Runs the tests, reads the failures, changes the settings, and repeats until it stops improving.</dd></div>
+    <div><dt>You get</dt><dd>A before-and-after report, checked on test cases the agent never saw, and changes you can approve or reject.</dd></div>
+  </dl>
+</header>
+
+<main>
+<!-- ============ HOW IT WORKS ============ -->
+<section class="band" id="loop" aria-labelledby="loop-h">
+  <div class="wrap">
+    <div class="split head-split">
+      <h2 id="loop-h">How it works</h2>
+      <p class="lead">EvalPal runs next to your system, not inside it. You tell it how to call your system, what to test, and which settings it may change. Then it works through six steps.</p>
+    </div>
+
+    <ol class="loop" aria-label="The six steps">
+      <li><span class="mark" aria-hidden="true">1</span><div><h3>Set it up</h3><p>You describe how to run your system (an HTTP endpoint, a command, or a container), your test cases, what to measure, and which settings EvalPal may change, each with limits.</p></div></li>
+      <li><span class="mark" aria-hidden="true">2</span><div><h3>Run the tests</h3><p>EvalPal runs your system against the test cases, in parallel and in isolation where it can. It saves the scores and the details behind them: logs, traces, error messages, bad outputs.</p></div><span class="split-tag">Uses visible cases</span></li>
+      <li><span class="mark" aria-hidden="true">3</span><div><h3>Find the cause</h3><p>The agent reads the failures and works out why the system did badly.</p></div></li>
+      <li><span class="mark" aria-hidden="true">4</span><div><h3>Change settings</h3><p>It changes one or more of the settings you allowed: numbers like top_k, choices like which model to use, or text like a system prompt.</p></div></li>
+      <li><span class="mark" aria-hidden="true">5</span><div><h3>Repeat</h3><p>It keeps going as long as your limits hold, for example response time under 2 seconds and cost under 2 cents a query.</p></div></li>
+      <li class="loop-end"><span class="mark" aria-hidden="true">6</span><div><h3>Check and report</h3><p>The best version is tested once on cases the agent never saw. You get the exact changes and a before-and-after report to approve.</p></div><span class="split-tag split-open">Opens held-back cases</span></li>
+    </ol>
+    <p class="loop-note">Visible cases are the test cases the agent can learn from. Held-back cases are a separate set it never sees until the final check.</p>
+  </div>
+</section>
+
+<!-- ============ WHY IT'S DIFFERENT ============ -->
+<section class="band tint" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="split head-split">
+      <h2 id="why-h">Most tuners only see a score. EvalPal reads the failures.</h2>
+      <p class="lead">Tools like Optuna try setting after setting and watch one number. Dashboards show you what failed and leave you to work out why. EvalPal&rsquo;s agent reads the failed outputs and logs, works out the cause, and changes the setting that matches. Think of it as Optuna that can read.</p>
+    </div>
+
+    <div class="pair">
+      <article class="panel" aria-labelledby="p1">
+        <h3 id="p1">What a score-only tuner sees</h3>
+        <pre class="code" tabindex="0" aria-label="Score-only readout"><code><span class="c">try 14</span>   accuracy 0.712   p99 1.8s   cost&nbsp;$0.012
+<span class="c">try 15</span>   accuracy 0.708   p99 1.7s   cost&nbsp;$0.012
+<span class="c">try 16</span>   accuracy 0.719   p99 1.9s   cost&nbsp;$0.013
+
+<span class="c">next</span>     chunk_size 487, top_k 9, temperature 0.64</code></pre>
+        <p class="note">It sees that the number changed, not why.</p>
+      </article>
+      <article class="panel panel-key" aria-labelledby="p2">
+        <h3 id="p2">What EvalPal sees <span class="tag">Example</span></h3>
+        <pre class="code" tabindex="0" aria-label="Annotated failure example"><code><span class="c">question</span>   Can contractors claim the parental leave stipend?
+<span class="c">expected</span>   No. Employees only.
+<span class="c">answer</span>     Yes, after 90 days.
+<span class="c">retrieved</span>  "...eligible for the stipend after 90 d<span class="cut">…</span>"
+<span class="c">problem</span>    text was cut at 512 characters, so the
+           "employees only" rule never reached the model
+
+<span class="diag">cause</span>      chunks are too small for policy documents
+<span class="diag">change</span>     chunk_size 512 → 800   (allowed: 128 to 2048)</code></pre>
+        <p class="note">The agent reads the failure, finds the cause, and proposes the matching change.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ THE SETUP ============ -->
+<section class="band" id="contract" aria-labelledby="contract-h">
+  <div class="wrap contract">
+    <div class="contract-copy">
+      <h2 id="contract-h">You decide what it can change.</h2>
+      <p class="lead">Before anything runs, you list the settings EvalPal may touch, what kind each one is, and its minimum and maximum. It can&rsquo;t change anything that isn&rsquo;t on the list or go outside the limits.</p>
+      <dl class="kinds">
+        <div><dt>Numbers</dt><dd>temperature, top_k, chunk_size, work_mem, heap size, retry counts</dd></div>
+        <div><dt>Choices</dt><dd>which model to use, instance types, GC algorithms</dd></div>
+        <div><dt>Text and files</dt><dd>system prompts, tool descriptions, query templates, config files</dd></div>
+      </dl>
+    </div>
+    <figure class="spec">
+      <pre class="code code-spec" tabindex="0" aria-label="Example setup file"><code><span class="c"># evalpal.contract.yaml</span>
+<span class="k">sut</span>:
+  <span class="k">invoke</span>: http://localhost:8080/answer
+
+<span class="k">workload</span>:
+  <span class="k">train</span>:   data/train.jsonl
+  <span class="k">holdout</span>: data/holdout.jsonl   <span class="c"># the agent never sees these</span>
+
+<span class="k">objectives</span>:
+  <span class="k">maximize</span>: accuracy
+  <span class="k">constraints</span>:
+    p99_latency_ms: "&lt; 2000"
+    cost_per_query_usd: "&lt; 0.02"
+
+<span class="k">tunables</span>:
+  chunk_size:    { type: int,   min: 128, max: 2048 }
+  top_k:         { type: int,   min: 1,   max: 20 }
+  temperature:   { type: float, min: 0.0, max: 1.0 }
+  model:         { type: enum,  values: [small, medium, large] }
+  system_prompt: { type: text,  file: prompts/system.txt }</code></pre>
+      <figcaption class="cap">Example setup file.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SAFEGUARDS ============ -->
+<section class="band" id="guardrails" aria-labelledby="guard-h">
+  <div class="wrap guard">
+    <div class="guard-fig">
+      <h2 id="guard-h">How it avoids cheating on its own tests.</h2>
+      <figure>
+        <svg id="split-fig" viewBox="0 0 640 300" role="img" aria-label="Diagram. The agent reads failures from the visible test cases only. A red line blocks it from the held-back cases, which are hatched. After tuning, one final check opens the held-back cases and produces the report.">
+          <defs>
+            <pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1B2328" stroke-width="1"/></pattern>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 10 5 0 9z" fill="#1B2328"/></marker>
+          </defs>
+          <rect x="12" y="14" width="200" height="46" fill="none" stroke="#1B2328" stroke-width="1.4"/>
+          <text x="112" y="43" text-anchor="middle" font-size="14" font-weight="600" letter-spacing=".06em" fill="#1B2328">THE AGENT</text>
+
+          <g stroke="#1B2328" stroke-width="1.4" marker-end="url(#arrow2)" class="draw-in"><line x1="112" y1="140" x2="112" y2="64" pathLength="1"/></g>
+          <text x="126" y="108" font-size="13" class="mono" fill="#1B2328">reads the failures</text>
+
+          <line x1="214" y1="37" x2="436" y2="37" stroke="#1B2328" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <path d="M436 29 452 45M452 29 436 45" stroke="#E0245E" stroke-width="1.8" fill="none"/>
+          <text x="232" y="28" font-size="13" class="mono" fill="#E0245E">can&#8217;t see these</text>
+
+          <rect x="12" y="142" width="440" height="56" fill="none" stroke="#1B2328" stroke-width="1.4"/>
+          <text x="26" y="176" class="mono" font-size="13" font-weight="500" fill="#1B2328">VISIBLE CASES</text>
+          <rect x="470" y="142" width="158" height="56" fill="none" stroke="#1B2328" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <rect x="470" y="142" width="158" height="56" fill="url(#hatch2)" opacity=".28"/>
+          <text x="480" y="176" class="mono" font-size="13" font-weight="500" fill="#1B2328"><tspan style="paint-order:stroke" stroke="#F1F4F5" stroke-width="5">HELD-BACK CASES</tspan></text>
+          <g class="wall draw-in" stroke="#E0245E" stroke-width="1.8"><line x1="461" y1="14" x2="461" y2="214" pathLength="1"/></g>
+
+          <g stroke="#1B2328" stroke-width="1.4" marker-end="url(#arrow2)" fill="none" class="draw-in"><path d="M549 200 V246" pathLength="1"/></g>
+          <rect x="420" y="248" width="208" height="40" fill="none" stroke="#1B2328" stroke-width="1.4"/>
+          <text x="524" y="273" text-anchor="middle" font-size="13" font-weight="600" letter-spacing=".05em" fill="#1B2328">FINAL CHECK, ONCE</text>
+          <g stroke="#1B2328" stroke-width="1.4" marker-end="url(#arrow2)" class="draw-in"><line x1="418" y1="268" x2="352" y2="268" pathLength="1"/></g>
+          <rect x="196" y="248" width="154" height="40" fill="none" stroke="#E0245E" stroke-width="1.6"/>
+          <text x="273" y="273" text-anchor="middle" font-size="13" font-weight="600" letter-spacing=".05em" fill="#1B2328">REPORT</text>
+        </svg>
+        <figcaption class="cap">What the agent can and can&rsquo;t see.</figcaption>
+      </figure>
+      <p class="plain guard-note">The agent can only learn from the visible cases. The held-back cases are used once, in the final check, and the report is built from that result.</p>
+    </div>
+    <ul class="rails">
+      <li><h3>Held-back test cases</h3><p>The agent only learns from one set of cases. The result is checked on a second set it has never seen, so a gain that only works on the first set doesn&rsquo;t count.</p></li>
+      <li><h3>Limits you set</h3><p>Every setting has a type and a range. Anything not on your list can&rsquo;t be changed.</p></li>
+      <li><h3>Your targets still have to hold</h3><p>A change only counts if response time, cost and your other limits are still met.</p></li>
+      <li><h3>Your live system stays untouched</h3><p>EvalPal runs offline and never changes production on its own. A person applies the changes.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE REPORT ============ -->
+<section class="band" id="output" aria-labelledby="out-h">
+  <div class="wrap out">
+    <div class="out-copy">
+      <h2 id="out-h">What you get at the end.</h2>
+      <p class="lead">A list of the exact changes and a short report with before-and-after results on the held-back cases. You read it and choose whether to apply it.</p>
+      <p class="plain">EvalPal outputs the best settings, a patch you can apply with git, and the report. Pull request delivery is optional.</p>
+    </div>
+
+    <figure class="card" aria-labelledby="card-cap">
+      <div class="card-head"><span class="card-title">Improvement report</span><span class="tag tag-ink">Example</span></div>
+      <table class="deltas">
+        <caption class="sr">Held-back case results before and after</caption>
+        <thead><tr><th scope="col">On held-back cases</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Accuracy</th><td class="n mono">70.4%</td><td class="n mono">81.0%</td><td class="n mono up">+10.6 pts</td></tr>
+          <tr><th scope="row">p99 response time</th><td class="n mono">1.8 s</td><td class="n mono">1.6 s</td><td class="n mono up">−0.2 s</td></tr>
+          <tr><th scope="row">Cost per query</th><td class="n mono">$0.012</td><td class="n mono">$0.009</td><td class="n mono up">−$0.003</td></tr>
+        </tbody>
+      </table>
+      <pre class="code diff" tabindex="0" aria-label="Proposed configuration changes"><code><span class="c"># config/rag.yaml</span>
+<span class="del">- chunk_size: 512</span>
+<span class="add"><i class="dl" aria-hidden="true">1</i>+ chunk_size: 800</span>
+<span class="del">- top_k: 8</span>
+<span class="add"><i class="dl" aria-hidden="true">2</i>+ top_k: 5</span>
+<span class="del">- system_prompt: prompts/system.v1.txt</span>
+<span class="add"><i class="dl" aria-hidden="true">3</i>+ system_prompt: prompts/system.v2.txt</span></code></pre>
+      <div class="approval"><span>All limits met: response time, cost</span><span class="sign">Approved by <i></i></span></div>
+      <figcaption id="card-cap" class="cap">Illustrative numbers, shown to demonstrate the format.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ WHAT SYSTEMS ============ -->
+<section class="band" id="systems" aria-labelledby="sys-h">
+  <div class="wrap">
+    <div class="split head-split">
+      <h2 id="sys-h">Works on AI and non-AI systems.</h2>
+      <p class="lead">A system is a fit if you can run it, give it test cases, measure the result, and name the settings that may change.</p>
+    </div>
+    <div class="legend">
+      <div>
+        <h3>AI systems</h3>
+        <ul><li>LLM apps</li><li>RAG pipelines</li><li>Multi-agent workflows</li><li>Coding agents</li></ul>
+      </div>
+      <div>
+        <h3>Everything else</h3>
+        <ul><li>Databases such as PostgreSQL and ClickHouse</li><li>Runtimes such as the JVM, Kubernetes and Spark</li><li>Microservices</li><li>Search and ranking engines</li><li>Traditional ML and algorithmic models</li></ul>
+      </div>
+      <p class="legend-note">Tell us what you&rsquo;d tune when you request early access. It helps us decide what to support next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <h2 id="faq-h">FAQ</h2>
+    <div class="qa">
+      <details><summary>Does EvalPal rewrite itself?</summary><p>No. It&rsquo;s a separate tool. The agent runs outside your system and can only change the settings you listed.</p></details>
+      <details><summary>Will it change my live system?</summary><p>No. EvalPal works offline and never changes production on its own. It gives you a list of changes to review and apply yourself.</p></details>
+      <details><summary>How do you stop it from overfitting to the tests?</summary><p>The agent only sees failures from one set of test cases. Before anything is reported, the best version is checked on a second set it has never seen, and the report shows those numbers.</p></details>
+      <details><summary>What can I use it on?</summary><p>Anything you can run through an HTTP endpoint, a command or a container, give test cases to, and score. That includes AI systems and non-AI systems.</p></details>
+      <details><summary>How do I get access?</summary><p>Request early access with the form on this page. Tell us what you&rsquo;d want to tune and we&rsquo;ll email you with next steps.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ WAITLIST ============ -->
+<section class="band plate" id="waitlist" aria-labelledby="wl-h" tabindex="-1">
+  <div class="wrap wl">
+    <div class="wl-copy">
+      <h2 id="wl-h">Get early access.</h2>
+      <p class="lead">Tell us what you&rsquo;d want to tune and where to reach you. We&rsquo;ll email you with next steps.</p>
+      <ul class="gets">
+        <li>Early access to EvalPal</li>
+        <li>A say in which systems we support first</li>
+        <li>Product updates</li>
+      </ul>
+    </div>
+    <form class="wl-form" id="wl-form" action="https://formspree.io/f/maejbkjq" method="POST" data-waitlist novalidate>
+      <input type="hidden" name="source" value="footer">
+      <input type="hidden" name="_subject" value="EvalPal early access request">
+      <div class="field">
+        <label for="wl-email">Work email</label>
+        <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="wl-msg">
+      </div>
+      <div class="field">
+        <label for="wl-sut">What would you tune first?</label>
+        <select id="wl-sut" name="system_type">
+          <option value="">Choose one (optional)</option>
+          <option>An AI pipeline (RAG, agent, LLM app)</option>
+          <option>A database</option>
+          <option>A runtime or infrastructure (JVM, Kubernetes, Spark)</option>
+          <option>A search or ranking system</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wl-note">Anything else? <span class="opt">Optional</span></label>
+        <textarea id="wl-note" name="message" rows="3" placeholder="The system, the metric you care about, what hurts today."></textarea>
+      </div>
+      <p class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+      <button class="btn btn-primary" type="submit"><span class="btn-label">Request early access</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <p class="form-msg" id="wl-msg" role="status" aria-live="polite"></p>
+      <p class="fine">We&rsquo;ll only email you about EvalPal.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <a class="brand" href="#top" aria-label="EvalPal, back to top">
+    <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 6.5 18 17.5H6Z" fill="none" stroke="#E0245E" stroke-width="1.75"/></svg>
+    <span>EvalPal</span>
+  </a>
+  <p>An offline evaluation and optimization tool.</p>
+  <p class="foot-r">© 2026 EvalPal</p>
+</footer>
+</body>
+</html>

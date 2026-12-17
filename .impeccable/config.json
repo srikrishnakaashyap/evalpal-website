@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T04:59:36.672Z",
+        "reason": "Claude: false positive, bordered ruled lists/tables (.strip, .loop, .schedule, .qa) whose rows/cells carry 14-24px own padding; verified in 1440 and 390 screenshots; FAQ rows flush-left by design"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",system-ui,sans-serif",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-17T05:08:40.004Z",
+        "reason": "Claude: false positive, 404.html uses documented Hanken Grotesk; the flagged string is the tail of that font stack plus the system-ui fallback"
+      }
+    ]
+  }
+}

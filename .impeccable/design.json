@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: EvalPal",
+  "extensions": {
+    "colorMeta": {
+      "sheet": {"role":"neutral","displayName":"Drafting Sheet","canonical":"#F1F4F5","tonalRamp":["#1B2328","#3A464D","#556168","#8C979D","#CDD5D9","#DDE3E6","#E8EDEF","#F1F4F5"]},
+      "ink": {"role":"neutral","displayName":"Graphite Ink","canonical":"#1B2328","tonalRamp":["#0B0F11","#1B2328","#3A464D","#556168","#6F7B82","#8C979D","#B0B9BE","#CDD5D9"]},
+      "markup": {"role":"primary","displayName":"Revision Markup Crimson","canonical":"#E0245E","tonalRamp":["#4A0A1F","#7A1032","#9E1640","#B81B4A","#E0245E","#EA5C85","#F29CB4","#FAD5E0"]},
+      "markup-deep": {"role":"primary","displayName":"Deep Markup","canonical":"#B81B4A","tonalRamp":["#4A0A1F","#7A1032","#9E1640","#B81B4A","#D0396A","#E06A8F","#EEA3BA","#F8D8E3"]},
+      "plate": {"role":"neutral","displayName":"Plate Graphite","canonical":"#141C21","tonalRamp":["#0A0E11","#141C21","#1C262C","#2C3940","#44525A","#6B7A82","#A9B5BB","#E4EAED"]}
+    },
+    "typographyMeta": {
+      "display": {"displayName":"Display","purpose":"The single h1."},
+      "headline": {"displayName":"Headline","purpose":"Section h2s, balanced, max 20ch."},
+      "title": {"displayName":"Title","purpose":"Loop steps, guardrails, legend headings."},
+      "body": {"displayName":"Body","purpose":"Copy and leads."},
+      "label": {"displayName":"Label","purpose":"Mono uppercase table headers, field labels, example tags."},
+      "data": {"displayName":"Data","purpose":"Code, contract, diffs, delta numbers."}
+    },
+    "shadows": [
+      {"name":"invalid-ring","value":"inset 0 0 0 1px #B81B4A","purpose":"The only shadow: marks an invalid input. Everything else is flat."}
+    ],
+    "motion": [
+      {"name":"ease","value":"cubic-bezier(.23, 1, .32, 1)","purpose":"Default easing for UI transitions, hover 160ms."},
+      {"name":"draw-in","value":"1.1s cubic-bezier(.23, 1, .32, 1)","purpose":"Stroke draw-in for diagram lines on scroll entry (1.4s for the holdout wall)."},
+      {"name":"faq-in","value":"220ms cubic-bezier(.23, 1, .32, 1)","purpose":"Answer and form message entrance."}
+    ],
+    "breakpoints": [
+      {"name":"stack","value":"1100px"},
+      {"name":"compact","value":"720px"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "The single conversion action.",
+      "html": "<button class=\"ds-btn\">Request early access</button>",
+      "css": ".ds-btn{min-height:48px;padding:0 22px;background:#E0245E;color:#fff;border:1px solid transparent;border-radius:2px;font:600 1rem 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms cubic-bezier(.23,1,.32,1)}.ds-btn:hover{background:#B81B4A}.ds-btn:active{transform:scale(.97);background:#9E1640}.ds-btn:focus-visible{outline:2px solid #E0245E;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button", "kind": "button", "refersTo": "button-ghost",
+      "description": "Secondary action in the nav.",
+      "html": "<a class=\"ds-ghost\" href=\"#\">Get early access</a>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #1B2328;border-radius:2px;background:transparent;color:#1B2328;font:600 .9375rem 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;transition:background-color 160ms,color 160ms}.ds-ghost:hover{background:#1B2328;color:#fff}.ds-ghost:focus-visible{outline:2px solid #E0245E;outline-offset:3px}"
+    },
+    {
+      "name": "Text Input", "kind": "input", "refersTo": "input",
+      "description": "Email field with mono uppercase label.",
+      "html": "<div class=\"ds-field\"><label for=\"e\">Work email</label><input id=\"e\" type=\"email\" placeholder=\"you@company.com\"></div>",
+      "css": ".ds-field{display:grid;gap:8px;max-width:320px}.ds-field label{font:500 .75rem/1.2 'Red Hat Mono',ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#556168}.ds-field input{min-height:48px;padding:10px 14px;background:#fff;border:1px solid #5F6B72;border-radius:2px;font:1rem 'Hanken Grotesk',system-ui,sans-serif;color:#1B2328}.ds-field input:hover{border-color:#1B2328}.ds-field input:focus-visible{outline:2px solid #E0245E;outline-offset:1px;border-color:#1B2328}"
+    },
+    {
+      "name": "Title Block Form", "kind": "custom", "refersTo": "card",
+      "description": "The hero's boxed early-access form.",
+      "html": "<form class=\"ds-tb\"><div class=\"ds-tb-head\"><span>Early access</span><b>Request an invite</b></div><div class=\"ds-tb-f\"><label>Work email</label><input type=\"email\" placeholder=\"you@company.com\"></div><div class=\"ds-tb-a\"><button type=\"button\">Request early access</button></div></form>",
+      "css": ".ds-tb{display:grid;grid-template-columns:1fr auto;border:1px solid #1B2328;background:#F1F4F5;max-width:560px}.ds-tb-head{grid-column:1/-1;display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #1B2328;background:rgba(27,35,40,.045);font:500 .75rem/1.2 'Red Hat Mono',ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#556168}.ds-tb-head b{color:#1B2328;font-weight:600}.ds-tb-f{display:grid;gap:6px;padding:10px 14px;border-right:1px solid #1B2328}.ds-tb-f label{font:500 .75rem/1.2 'Red Hat Mono',ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#556168}.ds-tb-f input{min-height:44px;padding:10px 14px;background:#fff;border:1px solid #5F6B72;border-radius:2px}.ds-tb-a{display:flex;align-items:flex-end;padding:10px 14px}.ds-tb-a button{min-height:44px;padding:0 22px;background:#E0245E;color:#fff;border:0;border-radius:2px;font:600 1rem 'Hanken Grotesk',system-ui,sans-serif;white-space:nowrap}.ds-tb-a button:hover{background:#B81B4A}"
+    },
+    {
+      "name": "Revision Table", "kind": "custom", "refersTo": "card",
+      "description": "Signature ruled table: numbered change, cause, from-to value.",
+      "html": "<table class=\"ds-rev\"><thead><tr><th>#</th><th>What went wrong</th><th>Change</th></tr></thead><tbody><tr class=\"live\"><th>1</th><td>Chunks cut off mid-sentence</td><td>chunk_size 512 → 800</td></tr><tr><th>2</th><td>Too many irrelevant results</td><td>top_k 8 → 5</td></tr></tbody></table>",
+      "css": ".ds-rev{width:100%;border-collapse:collapse;background:#F1F4F5;border:1px solid #1B2328;font:.9375rem/1.35 'Hanken Grotesk',system-ui,sans-serif;color:#1B2328}.ds-rev th,.ds-rev td{padding:9px 14px;border-top:1px solid #1B2328;text-align:left}.ds-rev thead th{border-top:0;background:rgba(27,35,40,.045);font:500 .75rem/1.2 'Red Hat Mono',ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#556168}.ds-rev tbody th{width:46px;text-align:center;font:600 .9375rem 'Red Hat Mono',ui-monospace,monospace;color:#B81B4A}.ds-rev td:last-child{font:.8125rem 'Red Hat Mono',ui-monospace,monospace;white-space:nowrap}.ds-rev .live{background:rgba(224,36,94,.08)}"
+    },
+    {
+      "name": "Improvement Report Card", "kind": "card", "refersTo": "card",
+      "description": "Ruled panel with tinted header, mono deltas and an Example tag.",
+      "html": "<figure class=\"ds-card\"><div class=\"ds-card-h\"><span>Improvement report</span><i>Example</i></div><table><thead><tr><th>On held-back cases</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th>Accuracy</th><td>70.4%</td><td>81.0%</td></tr></tbody></table></figure>",
+      "css": ".ds-card{margin:0;border:1px solid #1B2328;background:#F1F4F5;color:#1B2328;font-family:'Hanken Grotesk',system-ui,sans-serif}.ds-card-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #1B2328;background:rgba(27,35,40,.045);font-weight:700}.ds-card-h i{font:500 .75rem/1.2 'Red Hat Mono',ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;font-style:normal;padding:3px 8px;border:1px solid #1B2328}.ds-card table{width:100%;border-collapse:collapse}.ds-card th,.ds-card td{padding:12px 18px;border-top:1px solid #CDD5D9;text-align:left}.ds-card thead th{border-top:0;font:500 .75rem/1.2 'Red Hat Mono',ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#556168}.ds-card td{font:.875rem 'Red Hat Mono',ui-monospace,monospace}"
+    },
+    {
+      "name": "Diff Block", "kind": "custom", "refersTo": "card",
+      "description": "Mono diff: removals tinted crimson, additions tinted ink.",
+      "html": "<pre class=\"ds-diff\"><span class=\"d\">- chunk_size: 512</span>\n<span class=\"a\">+ chunk_size: 800</span></pre>",
+      "css": ".ds-diff{margin:0;padding:14px 0;background:#fff;border-top:1px solid #1B2328;border-bottom:1px solid #1B2328;font:400 .8125rem/1.75 'Red Hat Mono',ui-monospace,monospace;color:#1B2328}.ds-diff span{display:block;padding:0 20px}.ds-diff .d{color:#B81B4A;background:rgba(224,36,94,.07)}.ds-diff .a{background:rgba(27,35,40,.07);font-weight:500}"
+    },
+    {
+      "name": "FAQ Row", "kind": "custom", "refersTo": "card",
+      "description": "Details/summary between ink rules with a drawn plus.",
+      "html": "<details class=\"ds-faq\" open><summary>Does it change production?</summary><p>No. You approve every change.</p></details>",
+      "css": ".ds-faq{border-top:1px solid #1B2328;border-bottom:1px solid #1B2328;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1B2328}.ds-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:600;font-size:1.125rem;letter-spacing:-.01em;cursor:pointer}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary::after{content:'';width:14px;height:14px;background:linear-gradient(#1B2328,#1B2328) center/100% 1.5px no-repeat,linear-gradient(#1B2328,#1B2328) center/1.5px 100% no-repeat;transition:transform .3s cubic-bezier(.23,1,.32,1)}.ds-faq[open] summary::after{transform:rotate(45deg)}.ds-faq summary:hover{color:#B81B4A}.ds-faq p{margin:0;padding:0 0 22px;color:#3A464D}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Revision Set",
+    "overview": "The page reads as a set of engineering drawings for the user's own system. A change an agent proposes is a numbered revision: marked in crimson, dimensioned with its allowed range, and signed for approval. Structure is drawn, not decorated: 1px graphite linework, ruled tables, boxed panels, a faint drafting grid behind the hero. Nothing is soft, rounded, or glowing. The page is continuous, not a deck of boxed slides; full-bleed bands stack on a graphite hairline, and the close inverts to a drenched graphite plate.",
+    "keyCharacteristics": [
+      "Cool drafting-sheet white with graphite ink; one crimson markup colour reserved for change and action.",
+      "Hairline 1px borders carry all structure; no shadows, no gradients except the drafting grid.",
+      "Grotesk for titles and copy, mono only for values, dimensions, labels and the contract.",
+      "Sharp corners (0 or 2px) everywhere.",
+      "Motion is explanatory: values flip old to new, diagram strokes draw in, then stop."
+    ],
+    "rules": [
+      {"name":"The One Markup Rule","body":"Crimson means \"this changed\" or \"act here\". It never fills a decorative surface, a heading, or a background wash larger than a tinted row (8% crimson).","section":"colors"},
+      {"name":"The Text-Safe Crimson Rule","body":"Crimson text on the light sheet uses Deep Markup; the brighter markup is for fills, strokes and large marks.","section":"colors"},
+      {"name":"The Mono Is For Values Rule","body":"Mono carries numbers, setting names, code, captions and short uppercase labels. Never a paragraph, never a heading.","section":"typography"},
+      {"name":"The Flat Sheet Rule","body":"Surfaces are separated by a hairline or a tint step, never a shadow or blur.","section":"elevation"}
+    ],
+    "dos": [
+      "Do express structure with 1px ink rules and a 4.5% ink tint on header rows.",
+      "Do reserve crimson for changes, deltas, the primary action and focus; use Deep Markup for crimson text.",
+      "Do put values, setting names and dimensions in Red Hat Mono and everything else in Hanken Grotesk.",
+      "Do label every illustrative artifact with an \"Example\" tag or an \"illustrative\" caption.",
+      "Do keep corners at 0 or 2px and gate hover styles behind (hover:hover) and (pointer:fine).",
+      "Do keep content visible without JS and honor reduced motion."
+    ],
+    "donts": [
+      "Don't add drop shadows, blurs, gradient fills, glow or glass; the only gradient is the drafting grid.",
+      "Don't round panels or buttons beyond 2px, or turn bands back into boxed, slide-like cards.",
+      "Don't fill a heading, section background or decorative element with crimson.",
+      "Don't set body copy or headings in mono.",
+      "Don't invent customers, benchmarks, logos or pricing in drawn artifacts."
+    ]
+  }
+}
