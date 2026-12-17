@@ -244,3 +244,6 @@
     });
   });
 })();
+
+(function(){var d=document.querySelector('.dims');if(!d)return;if(!('IntersectionObserver' in window)){d.classList.add('in');return}
+var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){d.classList.add('in');o.disconnect()}},{threshold:.5});o.observe(d)})();
