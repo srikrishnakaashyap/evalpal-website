@@ -180,13 +180,15 @@
 <!-- ============ THE STORY ============ -->
 <section class="band" id="story" aria-labelledby="story-h">
   <div class="wrap story">
-    <h2 id="story-h">I asked 10 AI engineers and product owners what was hardest. They said the same thing.</h2>
-    <div class="story-body">
-      <p>I recently spoke to 10 AI engineers and product owners. All 10 told me that evaluating a system is the hardest part of building it.</p>
-      <p>Most of all, it&rsquo;s finding the right tunables: the settings inside the system, like the prompt, the model or how many documents it looks up, that decide how well it works.</p>
-      <p>Then it gets worse. A customer wants the system to work their way, so those settings have to change for them. Finding the new settings means running a lot more evaluations, and that is tedious and takes super long.</p>
-      <p>EvalPal is what I&rsquo;m building so nobody has to run that loop by hand. I&rsquo;m building the full product now, and early access is open.</p>
-    </div>
+    <h2 id="story-h">Here&rsquo;s how it usually goes.</h2>
+    <ol class="scenes">
+      <li><h3>It works.</h3><p>You ship the app. On your test cases, it does well enough.</p></li>
+      <li><h3>Then a customer wants it their way.</h3><p>Shorter answers. A different tone. A smaller bill.</p></li>
+      <li><h3>So you tune it.</h3><p>Change the prompt. Rerun every test. Compare. Switch the model. Rerun. Compare.</p></li>
+      <li><h3>It works for them. Then the next customer asks.</h3><p>New preferences mean new settings, and the whole loop starts again.</p></li>
+      <li class="turn"><h3>That loop is the thing EvalPal runs for you.</h3><p>Hand it the system, the tests and the settings it may change. It finds what works.</p></li>
+    </ol>
+    <p class="scenes-note">An illustration of the usual process, not a real customer.</p>
   </div>
 </section>
 
@@ -194,8 +196,8 @@
 <section class="band tint" id="why" aria-labelledby="why-h">
   <div class="wrap">
     <div class="split head-split">
-      <h2 id="why-h">By hand, it&rsquo;s change, rerun, compare, repeat.</h2>
-      <p class="lead">You change the prompt, rerun the tests and compare the scores. You switch the model and do it again. Then a customer asks for it their way, and you start over. Tuning tools help, but most only see a score: tools like Optuna (an open-source tuning library) try setting after setting and watch one number. EvalPal&rsquo;s agent reads the failed outputs and logs, works out the cause, and changes the setting that matches. Think of it as Optuna that can read.</p>
+      <h2 id="why-h">Most tuning tools only see the score.</h2>
+      <p class="lead">Tools like Optuna (an open-source tuning library) try setting after setting and watch one number. EvalPal&rsquo;s agent reads the failed outputs and logs, works out the cause, and changes the setting that matches. Think of it as Optuna that can read.</p>
     </div>
 
     <div class="pair">
@@ -230,7 +232,7 @@
 <section class="band" id="loop" aria-labelledby="loop-h">
   <div class="wrap">
     <div class="head-stack">
-      <h2 id="loop-h">So here&rsquo;s what EvalPal does instead.</h2>
+      <h2 id="loop-h">Here&rsquo;s the loop, run for you.</h2>
       <p class="lead">EvalPal runs next to your system, not inside it. You hand it three things: how to call your system, your test cases, and the settings it may change. Then it works through six steps.</p>
     </div>
 
